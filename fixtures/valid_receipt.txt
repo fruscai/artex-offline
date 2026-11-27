@@ -1,0 +1,2 @@
+shape-review | dummy_record.txt:1 | The record has the expected shape.
+label-review | dummy_record.txt:2 | The label is present.

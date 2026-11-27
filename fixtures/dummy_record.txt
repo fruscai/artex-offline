@@ -1,0 +1,2 @@
+kind=fictional_review_record
+label=blue-sample
