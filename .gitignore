@@ -4,3 +4,7 @@ __pycache__/
 .env
 .state/
 results/
+
+# Private working data and operational evidence
+/.env.local
+/.release-local/
