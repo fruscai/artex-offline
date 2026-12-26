@@ -33,5 +33,15 @@ A valid fixture should print `True`. The verifier requires each exact fixed clai
 ## Verified
 Five tests check exact receipts, missing or duplicate claims, changed evidence references, unsupported claims, and malformed input. The fixture is deliberately small and not a model evaluation.
 
-## Next handoff
+## Fixture policy
 Keep this checkout source-only. Review any added fixture for provenance and synthetic scope before staging. Do not add model weights, benchmark datasets, generated reports, runtime state, project journals, or personal material. No new license is declared here.
+
+## Contributing
+
+Change one claim in a copy of `fixtures/valid_receipt.txt` and compare it with `fixtures/dummy_record.txt`. Add a rejection case to `test_evidence_contract.py` for every new validation rule. Keep both examples fictional.
+
+From the repository root, run the following check in a POSIX shell.
+
+```sh
+python3 -B -m unittest test_evidence_contract
+```
