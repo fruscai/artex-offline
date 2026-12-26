@@ -1,5 +1,7 @@
 # ARTEX offline evidence contract
 
+[Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [Source history](https://github.com/fruscai/artex-offline/commits/work/)
+
 ## Purpose
 This small, separate example shows how an offline reviewer can validate a claim against a fixed, fictional source. It does not run ARTEX or any model, scan real code, or import the original defensive benchmark. All records in this checkout are newly authored synthetic examples.
 
@@ -36,12 +38,25 @@ Five tests check exact receipts, missing or duplicate claims, changed evidence r
 ## Fixture policy
 Keep this checkout source-only. Review any added fixture for provenance and synthetic scope before staging. Do not add model weights, benchmark datasets, generated reports, runtime state, project journals, or personal material. No new license is declared here.
 
-## Contributing
+## Reading a rejected receipt
 
-Change one claim in a copy of `fixtures/valid_receipt.txt` and compare it with `fixtures/dummy_record.txt`. Add a rejection case to `test_evidence_contract.py` for every new validation rule. Keep both examples fictional.
+[evidence_contract.py](evidence_contract.py) parses each line into a claim, source reference and statement. It compares the resulting set with the two entries in `FROZEN`. A separate length comparison catches duplicates that a set alone would discard.
 
-From the repository root, run the following check in a POSIX shell.
+Read [the valid receipt](fixtures/valid_receipt.txt) and pass it to `verify` twice, first unchanged and then with a second copy appended. The example below prints `True False`.
 
 ```sh
-python3 -B -m unittest test_evidence_contract
+python3 -B - <<'PYTHON'
+from pathlib import Path
+from evidence_contract import verify
+receipt = Path("fixtures/valid_receipt.txt").read_text()
+print(verify(receipt), verify(receipt + "\n" + receipt))
+PYTHON
 ```
+
+**Troubleshooting.** A repeated valid claim still fails. Check the spaces around each vertical bar, the line number and the exact statement before changing the parser. Reordering complete rows should leave the result unchanged.
+
+## Source status
+
+**December 26, 2026.** All five tests passed. The valid receipt returned true and the duplicated receipt returned false. This checks a fixed contract, not the accuracy of a model.
+
+No GitHub release was published as of this check. Use the source history above to identify the revision you tested.
